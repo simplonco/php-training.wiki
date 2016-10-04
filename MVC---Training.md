@@ -260,3 +260,12 @@ Pour le moment pas besoin d'ajouter la couche login/mot de passe.
 Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes.
 
 Rassurez-vous, il y a des frameworks pour vous facilitez la tâche. Jetez un oeil sur [Symfony](https://symfony.com)
+
+# Ressources
+
+*     [Le MVC](https://openclassrooms.com/courses/concevez-votre-site-web-avec-php-et-mysql/organiser-son-code-selon-l-architecture-mvc) 
+
+*    [Créer son propre framework](http://symfony.com/doc/current/create_framework/index.html) 
+### Credits
+
+*     Image : [cyblance](http://www.cyblance.com/) 
