@@ -79,7 +79,7 @@ Le dispatcher va fonctionner de la sorte :
 *     regarder si le controller existe
 *     vérifier si l'action existe sur le controller (dans notre cas les actions sont read, create, update, delete)
 *     appeler l'action sur le controller (avec en paramètre l'id si nécessaire)
-```
+```php
 //index.php
 include 'models/Hiking.php';
 include 'controllers/HikingController.php';
@@ -112,7 +112,7 @@ $controller->$actionAsked($id);
 ##Le model
 
 Le _model_ va interagir avec la base de données. Pour cet exemple, dans le constructeur du _model_, on va créer un objet `PDO` qu'on va affecter à la propriété `bdd` :
-```
+```php
 //model/Hiking.php
 class Hiking{
   /**
@@ -178,7 +178,7 @@ class Hiking{
 ```
 
 Pour que ce soit plus concret, on va définir la méthode, de notre model, qui sert à récupérer toutes les randonnées readAll() :
-```
+```php
 public function readAll(){
     return $this->bdd->query('SELECT  * FROM hiking')->fetchAll();
  }
@@ -187,7 +187,7 @@ Maintenant qu'on peut récupérer les randonnées, il faut l'envoyer à la view.
 ## Le controller
 
 Le controller va faire le lien entre le _model_ et la _view_. Le _controller_ est composé d'_action_. Une action est tout simplement une méthode du _controller_. On a dit plus haut que le controller est composé de 4 actions : **read**, **create**, **update**, **delete** :
-```
+```php
 //controller/HikingController.php
 class HikingController{
   /**
@@ -225,7 +225,7 @@ class HikingController{
 Nous allons prendre en exemple l'action _read_. Pour rappel,lorsqu'on appelle cette action on doit récupérer toutes les randonnées et les afficher sous forme d'un tableau.
 
 Comme on veut récupérer des données de la base de données il faudra créer le _model_ `Hiking` et appeler la méthode `readAll()`.
-```
+```php
 //controller/HikingController
 public function read(){
     $hikingModel = new Hiking();
@@ -239,7 +239,7 @@ Vous avez remarqué le `include` à la fin de la méthode. Comme vous pouvez vou
 ## La View
 
 C'est la partie la plus simple. On récupère les données envoyées par le _controller_ et puis les met en forme. Dans notre cas, la _view_ a accès à la variable `hikings`
-```
+```html
 <h1>Read</h1>
 <ul>
 <?php foreach($hikings as $hiking){ ?>
