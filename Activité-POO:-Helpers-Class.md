@@ -5,7 +5,7 @@ Comme vous avez pu le voir, nous pouvons intégrer du PHP dans du HTML. Cependan
 Nous allons minimiser autant que possible cette alternance en créant des classes PHP qui vont générer de l'HTML directement.
 
 Vous allez comprendre par exemple. Imaginez un formulaire d'une page de modification.
-```
+```html
 <form action="<?php echo $action; ?>" method="POST">
     <input name="nom" value="<?php echo $nom ?>" >
     <input name="prenom" value="<?php echo $prenom ?>" >
@@ -17,7 +17,7 @@ Les variables `$action`, `$nom` et `$prenom` possèdent des valeurs directement 
 Comme vous pouvez le voir, l'HTML et le PHP sont mêlés.
 
 Pour minimiser cela, nous pouvons créer une classe `Form` qui gère la génération du formulaire. On aura un code peu plus lisible.
-```
+```php
 echo $form = new Form();
 echo $form->create($action); // créer le début du formulaire
 echo $form->text('nom',$nom); // créer un input de type texte avec comme valeur par défaut $nom
